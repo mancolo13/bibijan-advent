@@ -510,27 +510,15 @@ body {
   font-weight: 700;
 }
 
-.redeem-btn {
-  border: none;
+.coupon-status {
+  display: inline-block;
+  padding: 6px 14px;
   border-radius: 999px;
-  padding: 11px 22px;
-  font-family: inherit;
-  font-size: 0.96rem;
-  font-weight: 800;
-  cursor: pointer;
-  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
-  color: #fff;
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-
-.redeem-btn:hover {
-  transform: scale(1.03);
-}
-
-.redeem-btn.redeemed {
-  background: rgba(110, 231, 183, 0.2);
-  border: 1px solid var(--mint);
+  background: rgba(110, 231, 183, 0.18);
+  border: 1px solid rgba(110, 231, 183, 0.45);
   color: var(--mint);
+  font-size: 0.85rem;
+  font-weight: 800;
 }
 
 /* STATS MODAL */

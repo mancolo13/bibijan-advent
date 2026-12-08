@@ -1,4 +1,6 @@
 const STORAGE_KEY = 'bibijan_advent_2026_v2';
+// Опционально: URL вашего webhook (например, Cloudflare Worker / Apps Script), который пересылает сообщение в Telegram
+const TG_WEBHOOK_URL = '';
 
 let state = {
   opened: [],
@@ -49,7 +51,6 @@ const modalQuoteMeta = document.getElementById('modal-quote-meta');
 const modalFact = document.getElementById('modal-fact');
 const couponBox = document.getElementById('coupon-box');
 const modalCouponText = document.getElementById('modal-coupon-text');
-const redeemBtn = document.getElementById('redeem-btn');
 const quizQuestion = document.getElementById('quiz-question');
 const quizOptions = document.getElementById('quiz-options');
 const quizResult = document.getElementById('quiz-result');
@@ -180,8 +181,25 @@ function openDay(item) {
   }
 
   renderQuiz(item);
-  updateRedeemButton();
   dayModal.classList.remove('hidden');
+}
+
+function activateCouponIfAny(item) {
+  if (!item.coupon || state.redeemed.includes(item.day)) return;
+  state.redeemed.push(item.day);
+  saveState();
+  renderCalendar();
+  if (TG_WEBHOOK_URL) {
+    fetch(TG_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        day: item.day,
+        title: item.title,
+        coupon: item.coupon
+      })
+    }).catch(() => {});
+  }
 }
 
 function renderQuiz(item) {
@@ -204,6 +222,7 @@ function renderQuiz(item) {
     b.addEventListener('click', () => {
       state.answered[item.day] = idx;
       saveState();
+      activateCouponIfAny(item);
       renderQuiz(item);
       updateRewardButton();
       quizResult.textContent = idx === item.quiz.answer
@@ -217,28 +236,6 @@ function renderQuiz(item) {
     quizResult.textContent = picked === item.quiz.answer ? '✅ Отвечено верно' : '💭 Правильный ответ выделен зелёным';
   }
 }
-
-function updateRedeemButton() {
-  if (!activeDayObj) return;
-  const isRedeemed = state.redeemed.includes(activeDayObj.day);
-  redeemBtn.classList.toggle('redeemed', isRedeemed);
-  redeemBtn.textContent = isRedeemed
-    ? '✅ Купон активирован! (нажми, чтобы отменить)'
-    : 'Активировать купон 🎁';
-}
-
-redeemBtn.addEventListener('click', () => {
-  if (!activeDayObj) return;
-  const d = activeDayObj.day;
-  if (state.redeemed.includes(d)) {
-    state.redeemed = state.redeemed.filter(x => x !== d);
-  } else {
-    state.redeemed.push(d);
-  }
-  saveState();
-  updateRedeemButton();
-  renderCalendar();
-});
 
 modalClose.addEventListener('click', () => dayModal.classList.add('hidden'));
 dayModal.addEventListener('click', e => {
