@@ -5,8 +5,7 @@ const TG_WEBHOOK_URL = '';
 let state = {
   opened: [],
   redeemed: [],
-  answered: {},
-  previewAll: false
+  answered: {}
 };
 
 try {
@@ -14,7 +13,6 @@ try {
   if (Array.isArray(saved.opened)) state.opened = saved.opened;
   if (Array.isArray(saved.redeemed)) state.redeemed = saved.redeemed;
   if (saved.answered && typeof saved.answered === 'object') state.answered = saved.answered;
-  if (typeof saved.previewAll === 'boolean') state.previewAll = saved.previewAll;
 } catch {
   // ignore storage errors
 }
@@ -28,7 +26,6 @@ function saveState() {
 }
 
 function getUnlockedMaxDay() {
-  if (state.previewAll) return 31;
   const now = new Date();
   const month = now.getMonth(); // 11 = December
   const date = now.getDate();
@@ -41,7 +38,6 @@ const gridEl = document.getElementById('calendar-grid');
 const openedCountEl = document.getElementById('opened-count');
 const redeemedCountEl = document.getElementById('redeemed-count');
 const totalCouponsEl = document.getElementById('total-coupons');
-const previewToggleBtn = document.getElementById('preview-toggle');
 
 const dayModal = document.getElementById('day-modal');
 const modalClose = document.getElementById('modal-close');
@@ -113,9 +109,6 @@ function renderCalendar() {
   openedCountEl.textContent = state.opened.length;
   redeemedCountEl.textContent = state.redeemed.length;
   totalCouponsEl.textContent = ADVENT_DAYS.filter(d => Boolean(d.coupon)).length;
-  previewToggleBtn.textContent = state.previewAll
-    ? '📅 Вернуть режим по датам'
-    : '🔓 Открыть все дни (предпросмотр)';
   updateRewardButton();
 }
 
@@ -239,12 +232,6 @@ dayModal.addEventListener('click', e => {
   if (e.target === dayModal) dayModal.classList.add('hidden');
 });
 
-previewToggleBtn.addEventListener('click', () => {
-  state.previewAll = !state.previewAll;
-  saveState();
-  renderCalendar();
-});
-
 // Stats modal
 function renderStats() {
   const tiles = [
@@ -300,7 +287,7 @@ rewardBtn.addEventListener('click', () => {
       <p class="modal-story">
         Любимая моя, этот год изменил всё: от первого «привет, только с радиантами знакомлюсь» мы дошли до общего дома, кыз узату и нашего первого Нового года вместе. В 2027-м я хочу ещё больше наших путешествий, смеха, спокойных вечеров рядом и исполнения всех твоих желаний. Спасибо, что выбрала меня!
       </p>
-      <div class="modal-fact">💌 Действует бессрочно: право на объятия, заботу и любовь Амана в любое время суток.</div>
+      <div class="modal-fact">💌 Действует бессрочно: право на объятия, заботу и мою любовь в любое время суток.</div>
     `;
   }
   rewardModal.classList.remove('hidden');
