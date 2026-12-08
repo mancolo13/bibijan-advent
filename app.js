@@ -28,12 +28,12 @@ function saveState() {
 }
 
 function getUnlockedMaxDay() {
-  if (state.previewAll) return 24;
+  if (state.previewAll) return 31;
   const now = new Date();
   const month = now.getMonth(); // 11 = December
   const date = now.getDate();
-  if (month === 11) return Math.min(24, Math.max(1, date));
-  if (now.getFullYear() > 2026) return 24;
+  if (month === 11) return Math.min(31, Math.max(8, date));
+  if (now.getFullYear() > 2026) return 31;
   return 8;
 }
 
@@ -59,8 +59,6 @@ const quizQuestion = document.getElementById('quiz-question');
 const quizOptions = document.getElementById('quiz-options');
 const quizResult = document.getElementById('quiz-result');
 const memoryBox = document.getElementById('memory-box');
-const modalPhotoWrap = document.getElementById('modal-photo-wrap');
-const modalPhoto = document.getElementById('modal-photo');
 
 const statsModal = document.getElementById('stats-modal');
 const statsBtn = document.getElementById('stats-btn');
@@ -163,7 +161,7 @@ function openDay(item) {
     renderCalendar();
   }
 
-  modalDayBadge.textContent = `День ${item.day}`;
+  modalDayBadge.textContent = `${item.day} декабря`;
   modalDate.textContent = item.date;
   modalIcon.textContent = item.icon;
   modalTitle.textContent = item.title;
@@ -177,14 +175,6 @@ function openDay(item) {
   } else {
     modalCouponText.textContent = '';
     couponBox.classList.add('hidden');
-  }
-
-  if (item.photo) {
-    modalPhoto.src = item.photo;
-    modalPhotoWrap.classList.remove('hidden');
-  } else {
-    modalPhoto.src = '';
-    modalPhotoWrap.classList.add('hidden');
   }
 
   renderQuiz(item);
