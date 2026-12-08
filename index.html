@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#120d1d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Адвент-календарь для бибижан ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">✨ С любовью от Амана • Декабрь 2026 ✨</div>
+      <h1>Адвент-календарь для моей <span>бибижан</span></h1>
+      <p class="hero-sub">
+        24 окошка с маленькими моментами из нашей переписки, которые ты могла забыть.
+        Каждый день — вопрос: угадай ответ, и откроется воспоминание и подарок!
+      </p>
+
+      <div class="hero-controls">
+        <div class="progress-pill">
+          <span>🎁 Открыто:</span>
+          <strong id="opened-count">0</strong> / 24
+        </div>
+        <div class="progress-pill">
+          <span>🎟️ Купонов:</span>
+          <strong id="redeemed-count">0</strong> / 24
+        </div>
+        <button id="stats-btn" class="ctrl-btn" type="button">📊 Наша история в цифрах</button>
+        <button id="preview-toggle" class="ctrl-btn ghost" type="button">🔓 Открыть все дни (предпросмотр)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="calendar-wrap">
+    <div id="calendar-grid" class="calendar-grid"></div>
+  </main>
+
+  <!-- DAY MODAL -->
+  <div id="day-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+      <div class="modal-top">
+        <span id="modal-day-badge" class="modal-day-badge">День 1</span>
+        <span id="modal-date" class="modal-date">2 сентября 2025</span>
+      </div>
+      <div id="modal-icon" class="modal-icon">🎮</div>
+      <h2 id="modal-title" class="modal-title">Заголовок</h2>
+
+      <div id="quiz-box" class="quiz-box">
+        <div class="quiz-label">❓ Вопрос дня — угадай, чтобы открыть воспоминание</div>
+        <p id="quiz-question" class="quiz-question"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
+      </div>
+
+      <div id="memory-box" class="memory-box hidden">
+      <p id="modal-story" class="modal-story"></p>
+
+      <blockquote class="modal-quote">
+        <p id="modal-quote-text"></p>
+        <footer id="modal-quote-meta"></footer>
+      </blockquote>
+
+      <div id="modal-fact" class="modal-fact"></div>
+
+      <div class="coupon-box">
+        <div class="coupon-label">🎟️ Подарочный купон дня</div>
+        <p id="modal-coupon-text" class="coupon-text"></p>
+        <button id="redeem-btn" class="redeem-btn" type="button">Активировать купон 🎁</button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS MODAL -->
+  <div id="stats-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal-card stats-card">
+      <button id="stats-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+      <div class="modal-icon">💌</div>
+      <h2 id="stats-title" class="modal-title">Наша история в цифрах</h2>
+      <p class="stats-lead">Всё это — из нашей переписки с 2 сентября 2025 по декабрь 2026</p>
+      <div id="stats-grid" class="stats-grid"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Сделано с любовью из наших 196 773 сообщений ❤️
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
