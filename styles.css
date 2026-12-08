@@ -488,6 +488,10 @@ body {
   margin-bottom: 16px;
 }
 
+.hidden {
+  display: none !important;
+}
+
 .coupon-box {
   background: linear-gradient(135deg, rgba(245, 203, 120, 0.14), rgba(255, 143, 163, 0.14));
   border: 1px dashed rgba(245, 203, 120, 0.55);
