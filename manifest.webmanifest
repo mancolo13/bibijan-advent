@@ -1,0 +1,26 @@
+{
+  "name": "Адвент-календарь для бибижан",
+  "short_name": "Для бибижан ❤️",
+  "description": "24 дня нашей истории, вопросов и сюрпризов от Амана",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#120d1d",
+  "theme_color": "#120d1d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -61,6 +61,11 @@ const statsModal = document.getElementById('stats-modal');
 const statsBtn = document.getElementById('stats-btn');
 const statsClose = document.getElementById('stats-close');
 const statsGrid = document.getElementById('stats-grid');
+const countdownEl = document.getElementById('ny-countdown');
+const rewardBtn = document.getElementById('reward-btn');
+const rewardModal = document.getElementById('reward-modal');
+const rewardClose = document.getElementById('reward-close');
+const rewardBody = document.getElementById('reward-body');
 
 let activeDayObj = null;
 
@@ -105,6 +110,41 @@ function renderCalendar() {
   openedCountEl.textContent = state.opened.length;
   redeemedCountEl.textContent = state.redeemed.length;
   totalCouponsEl.textContent = ADVENT_DAYS.filter(d => Boolean(d.coupon)).length;
+  updateRewardButton();
+}
+
+function getQuizStats() {
+  const answeredKeys = Object.keys(state.answered);
+  const correct = answeredKeys.filter(d => {
+    const it = ADVENT_DAYS.find(x => x.day === Number(d));
+    return it && it.quiz.answer === state.answered[d];
+  }).length;
+  return { answered: answeredKeys.length, correct };
+}
+
+function updateRewardButton() {
+  const { answered } = getQuizStats();
+  const unlocked = answered >= ADVENT_DAYS.length;
+  rewardBtn.classList.toggle('unlocked', unlocked);
+  rewardBtn.classList.toggle('locked', !unlocked);
+  rewardBtn.textContent = unlocked
+    ? '🏆 Секретная награда (24/24)!'
+    : `🔒 Награда за 24/24 (${answered}/24)`;
+}
+
+function updateCountdown() {
+  const now = new Date();
+  const target = new Date(2027, 0, 1, 0, 0, 0);
+  const diff = target - now;
+  if (diff <= 0) {
+    countdownEl.textContent = '🎆 С Новым 2027 годом!';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  countdownEl.textContent = `⏳ До Нового года: ${d}д ${String(h).padStart(2, '0')}ч ${String(m).padStart(2, '0')}м ${String(s).padStart(2, '0')}с`;
 }
 
 function openDay(item) {
@@ -165,6 +205,7 @@ function renderQuiz(item) {
       state.answered[item.day] = idx;
       saveState();
       renderQuiz(item);
+      updateRewardButton();
       quizResult.textContent = idx === item.quiz.answer
         ? '🎉 Правильно! Ты всё помнишь ❤️'
         : '🙈 Не угадала, но вот как это было…';
@@ -235,7 +276,38 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     dayModal.classList.add('hidden');
     statsModal.classList.add('hidden');
+    rewardModal.classList.add('hidden');
   }
+});
+
+rewardBtn.addEventListener('click', () => {
+  const { answered, correct } = getQuizStats();
+  if (answered < ADVENT_DAYS.length) {
+    rewardBody.innerHTML = `
+      <div class="certificate-box">
+        <h3>Ещё чуть-чуть ✨</h3>
+        <p>Ответь на вопросы во всех 24 окошках до Нового года, чтобы открыть этот секретный сертификат и финальное письмо на 2027 год!</p>
+        <span class="reward-score">Прогресс: ${answered} из 24 дней</span>
+      </div>
+    `;
+  } else {
+    rewardBody.innerHTML = `
+      <div class="certificate-box">
+        <h3>Официальный сертификат «Лучшая жена 2026»</h3>
+        <p>Выдан <strong>Малике (бибижан)</strong> за 458 дней любви, терпения, «Малика-баффа», переезд в Бишкек и создание нашей семьи.</p>
+        <span class="reward-score">Верных ответов: ${correct} из 24 ❤️</span>
+      </div>
+      <p class="modal-story">
+        Любимая моя, этот год изменил всё: от первого «привет, только с радиантами знакомлюсь» мы дошли до общего дома, кыз узату и нашего первого Нового года вместе. В 2027-м я хочу ещё больше наших путешествий, смеха, спокойных вечеров рядом и исполнения всех твоих желаний. Спасибо, что выбрала меня!
+      </p>
+      <div class="modal-fact">💌 Действует бессрочно: право на объятия, заботу и любовь Амана в любое время суток.</div>
+    `;
+  }
+  rewardModal.classList.remove('hidden');
+});
+rewardClose.addEventListener('click', () => rewardModal.classList.add('hidden'));
+rewardModal.addEventListener('click', e => {
+  if (e.target === rewardModal) rewardModal.classList.add('hidden');
 });
 
 // Gentle snow animation
@@ -278,4 +350,6 @@ function animateSnow() {
 window.addEventListener('resize', initSnow);
 initSnow();
 animateSnow();
+updateCountdown();
+setInterval(updateCountdown, 1000);
 renderCalendar();
