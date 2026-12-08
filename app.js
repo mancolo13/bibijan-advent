@@ -3,8 +3,7 @@ const STORAGE_KEY = 'bibijan_advent_2026_v2';
 let state = {
   opened: [],
   redeemed: [],
-  answered: {},
-  previewAll: false
+  answered: {}
 };
 
 try {
@@ -12,7 +11,6 @@ try {
   if (Array.isArray(saved.opened)) state.opened = saved.opened;
   if (Array.isArray(saved.redeemed)) state.redeemed = saved.redeemed;
   if (saved.answered && typeof saved.answered === 'object') state.answered = saved.answered;
-  if (typeof saved.previewAll === 'boolean') state.previewAll = saved.previewAll;
 } catch {
   // ignore storage errors
 }
@@ -26,7 +24,6 @@ function saveState() {
 }
 
 function getUnlockedMaxDay() {
-  if (state.previewAll) return 24;
   const now = new Date();
   const month = now.getMonth(); // 11 = December
   const date = now.getDate();
@@ -38,7 +35,6 @@ function getUnlockedMaxDay() {
 const gridEl = document.getElementById('calendar-grid');
 const openedCountEl = document.getElementById('opened-count');
 const redeemedCountEl = document.getElementById('redeemed-count');
-const previewToggleBtn = document.getElementById('preview-toggle');
 
 const dayModal = document.getElementById('day-modal');
 const modalClose = document.getElementById('modal-close');
@@ -56,6 +52,8 @@ const quizQuestion = document.getElementById('quiz-question');
 const quizOptions = document.getElementById('quiz-options');
 const quizResult = document.getElementById('quiz-result');
 const memoryBox = document.getElementById('memory-box');
+const modalPhotoWrap = document.getElementById('modal-photo-wrap');
+const modalPhoto = document.getElementById('modal-photo');
 
 const statsModal = document.getElementById('stats-modal');
 const statsBtn = document.getElementById('stats-btn');
@@ -104,9 +102,6 @@ function renderCalendar() {
 
   openedCountEl.textContent = state.opened.length;
   redeemedCountEl.textContent = state.redeemed.length;
-  previewToggleBtn.textContent = state.previewAll
-    ? '📅 Вернуть режим по датам'
-    : '🔓 Открыть все дни (предпросмотр)';
 }
 
 function openDay(item) {
@@ -126,6 +121,14 @@ function openDay(item) {
   modalQuoteMeta.textContent = `— ${item.quote.who}, ${item.quote.date}`;
   modalFact.textContent = `✨ ${item.fact}`;
   modalCouponText.textContent = item.coupon;
+
+  if (item.photo) {
+    modalPhoto.src = item.photo;
+    modalPhotoWrap.classList.remove('hidden');
+  } else {
+    modalPhoto.src = '';
+    modalPhotoWrap.classList.add('hidden');
+  }
 
   renderQuiz(item);
   updateRedeemButton();
@@ -190,12 +193,6 @@ redeemBtn.addEventListener('click', () => {
 modalClose.addEventListener('click', () => dayModal.classList.add('hidden'));
 dayModal.addEventListener('click', e => {
   if (e.target === dayModal) dayModal.classList.add('hidden');
-});
-
-previewToggleBtn.addEventListener('click', () => {
-  state.previewAll = !state.previewAll;
-  saveState();
-  renderCalendar();
 });
 
 // Stats modal
