@@ -35,6 +35,7 @@ function getUnlockedMaxDay() {
 const gridEl = document.getElementById('calendar-grid');
 const openedCountEl = document.getElementById('opened-count');
 const redeemedCountEl = document.getElementById('redeemed-count');
+const totalCouponsEl = document.getElementById('total-coupons');
 
 const dayModal = document.getElementById('day-modal');
 const modalClose = document.getElementById('modal-close');
@@ -46,6 +47,7 @@ const modalStory = document.getElementById('modal-story');
 const modalQuoteText = document.getElementById('modal-quote-text');
 const modalQuoteMeta = document.getElementById('modal-quote-meta');
 const modalFact = document.getElementById('modal-fact');
+const couponBox = document.getElementById('coupon-box');
 const modalCouponText = document.getElementById('modal-coupon-text');
 const redeemBtn = document.getElementById('redeem-btn');
 const quizQuestion = document.getElementById('quiz-question');
@@ -102,6 +104,7 @@ function renderCalendar() {
 
   openedCountEl.textContent = state.opened.length;
   redeemedCountEl.textContent = state.redeemed.length;
+  totalCouponsEl.textContent = ADVENT_DAYS.filter(d => Boolean(d.coupon)).length;
 }
 
 function openDay(item) {
@@ -120,7 +123,13 @@ function openDay(item) {
   modalQuoteText.textContent = `«${item.quote.text}»`;
   modalQuoteMeta.textContent = `— ${item.quote.who}, ${item.quote.date}`;
   modalFact.textContent = `✨ ${item.fact}`;
-  modalCouponText.textContent = item.coupon;
+  if (item.coupon) {
+    modalCouponText.textContent = item.coupon;
+    couponBox.classList.remove('hidden');
+  } else {
+    modalCouponText.textContent = '';
+    couponBox.classList.add('hidden');
+  }
 
   if (item.photo) {
     modalPhoto.src = item.photo;
